@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Berihun Mekonnen - Portfolio Hero</title>
+    
+    <!-- Premium Fonts -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+
+        /* CSS Reset & Variable Tokens */
+        :root {
+            --color-text-main: #1E293B;      /* Deep Slate */
+            --color-text-sub: #475569;       /* Medium Slate */
+            --color-accent-green: #689F82;   /* Elegant Sage Green */
+            --color-accent-blue: #5C8CA8;    /* Elegant Slate Blue */
+            --color-green-glow: rgba(104, 159, 130, 0.15);
+            --color-blue-glow: rgba(92, 140, 168, 0.15);
+            
+            --font-serif: 'Playfair Display', Georgia, serif;
+            --font-sans: 'Inter', sans-serif;
+            
+            --transition-smooth: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            color: var(--color-text-main);
+            background-color: #F8FAFC;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* ==========================================================================
+           HERO SECTION WRAPPER
+           ========================================================================== */
+        .hero-section {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            /* Multi-stop natural pastel gradient background */
+            background: linear-gradient(135deg, #F4FBF7 0%, #F1F7FA 50%, #F8FAFC 100%);
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        /* Subtle Background Texture Layer (Overlay) */
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: radial-gradient(rgba(104, 159, 130, 0.08) 1px, transparent 1px);
+            background-size: 24px 24px;
+            z-index: -1;
+            opacity: 0.8;
+        }
+
+        /* Floating Translucent Organic Blobs (BG Accents) */
+        .bg-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -2;
+            opacity: 0.45;
+            animation: float-slow 20s infinite alternate ease-in-out;
+        }
+
+        .blob-green {
+            top: 15%;
+            left: 10%;
+            width: 380px;
+            height: 380px;
+            background: radial-gradient(circle, var(--color-green-glow) 0%, transparent 70%);
+        }
+
+        .blob-blue {
+            bottom: 15%;
+            right: 10%;
+            width: 450px;
+            height: 450px;
+            background: radial-gradient(circle, var(--color-blue-glow) 0%, transparent 70%);
+            animation-delay: -5s;
+        }
+
+        @keyframes float-slow {
+            0% { transform: translateY(0) scale(1); }
+            100% { transform: translateY(-30px) scale(1.05); }
+        }
+
+        /* ==========================================================================
+           HERO CONTENT BOX
+           ========================================================================== */
+        .hero-content {
+            max-width: 800px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Header Accent Badge */
+        .hero-badge {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            color: var(--color-accent-green);
+            background: rgba(104, 159, 130, 0.08);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            border: 1px solid rgba(104, 159, 130, 0.15);
+            margin-bottom: 0.5rem;
+            
+            /* Initial Animation State */
+            opacity: 0;
+            transform: translateY(15px);
+            animation: fade-in-up 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+            animation-delay: 0.1s;
+        }
+
+        /* Main Heading (Name) */
+        .hero-title {
+            font-family: var(--font-serif);
+            font-size: 4rem;
+            font-weight: 500;
+            line-height: 1.1;
+            color: var(--color-text-main);
+            letter-spacing: -0.5px;
+            
+            /* Gradient Text Effect */
+            background: linear-gradient(135deg, var(--color-text-main) 60%, var(--color-accent-blue) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            
+            /* Initial Animation State */
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fade-in-up 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+            animation-delay: 0.3s;
+        }
+
+        /* Subheading (Role) */
+        .hero-subtitle {
+            font-family: var(--font-sans);
+            font-size: 1.35rem;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--color-accent-blue);
+            margin-top: -0.25rem;
+            
+            /* Initial Animation State */
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fade-in-up 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+            animation-delay: 0.5s;
+        }
+
+        /* Tagline */
+        .hero-tagline {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 1.5rem;
+            font-weight: 400;
+            line-height: 1.5;
+            color: var(--color-text-sub);
+            max-width: 650px;
+            margin: 0.5rem 0 1.5rem 0;
+            
+            /* Initial Animation State */
+            opacity: 0;
+            transform: translateY(25px);
+            animation: fade-in-up 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+            animation-delay: 0.7s;
+        }
+
+        /* Call To Action Button (View My Work) */
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: white;
+            background-color: var(--color-accent-green);
+            padding: 0.9rem 2.2rem;
+            border-radius: 6px;
+            border: 1px solid var(--color-accent-green);
+            box-shadow: 0 4px 14px rgba(104, 159, 130, 0.25);
+            transition: var(--transition-smooth);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            
+            /* Initial Animation State */
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fade-in-up 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+            animation-delay: 0.9s;
+        }
+
+        /* CTA Hover State - Micro-interactive shift & glow */
+        .hero-cta:hover {
+            background-color: transparent;
+            color: var(--color-accent-green);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(104, 159, 130, 0.15), 0 0 12px rgba(104, 159, 130, 0.1);
+        }
+
+        .hero-cta:active {
+            transform: translateY(0);
+        }
+
+        /* Decorative Leaf/Organic SVG separator in CTA */
+        .cta-arrow {
+            margin-left: 0.6rem;
+            font-size: 1.1rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .hero-cta:hover .cta-arrow {
+            transform: translateX(3px);
+        }
+
+        /* ==========================================================================
+           FADE-IN ANIMATIONS
+           ========================================================================== */
+        @keyframes fade-in-up {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+            /* Responsive Breakpoints */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            .hero-subtitle {
+                font-size: 1.1rem;
+                letter-spacing: 2px;
+            }
+            .hero-tagline {
+                font-size: 1.25rem;
+            }
+            .hero-cta {
+                padding: 0.8rem 1.8rem;
+            }
+        }
+
+        /* ==========================================================================
+           SKILLS SECTION
+           ========================================================================== */
+        .skills-section {
+            padding: 8rem 2rem;
+            position: relative;
+            z-index: 1;
+            background-color: #FAFDFB; /* Soft natural background */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3.5rem;
+            border-top: 1px solid rgba(104, 159, 130, 0.08);
+        }
+
+        .skills-section-header {
+            text-align: center;
+            max-width: 600px;
+        }
+
+        .skills-badge {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            color: var(--color-accent-blue);
+            margin-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        .skills-title {
+            font-family: var(--font-serif);
+            font-size: 2.75rem;
+            font-weight: 500;
+            color: var(--color-text-main);
+            margin-bottom: 1rem;
+        }
+
+        .skills-desc {
+            font-size: 1.05rem;
+            color: var(--color-text-sub);
+            line-height: 1.6;
+        }
+
+        /* 3-Column Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .skills-card {
+            background: #FFFFFF;
+            border: 1px solid rgba(148, 163, 184, 0.15);
+            border-radius: 12px;
+            padding: 2.25rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -1px rgba(0, 0, 0, 0.01);
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        /* Hover effect: lift and border accent */
+        .skills-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px -10px rgba(104, 159, 130, 0.15);
+            border-color: rgba(104, 159, 130, 0.25);
+        }
+
+        .skills-card-title {
+            font-family: var(--font-serif);
+            font-size: 1.35rem;
+            font-weight: 500;
+            color: var(--color-text-main);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-bottom: 1.5px solid rgba(104, 159, 130, 0.1);
+            padding-bottom: 0.75rem;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+        }
+
+        /* Skill Tag Pill */
+        .skill-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: #F1F5F9;
+            border: 1px solid #E2E8F0;
+            padding: 0.5rem 0.9rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--color-text-sub);
+            transition: var(--transition-smooth);
+            user-select: none;
+        }
+
+        /* Hover effect on pills */
+        .skills-card:hover .skill-pill:hover {
+            background-color: rgba(104, 159, 130, 0.08);
+            border-color: var(--color-accent-green);
+            color: var(--color-text-main);
+            transform: scale(1.03);
+        }
+        
+        .skills-card:nth-child(2):hover .skill-pill:hover {
+            background-color: rgba(92, 140, 168, 0.08);
+            border-color: var(--color-accent-blue);
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 992px) {
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .skills-section {
+                padding: 5rem 1.5rem;
+            }
+            .skills-title {
+                font-size: 2.2rem;
+            }
+            .skills-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            .skills-card {
+                padding: 1.75rem;
+            }
+        }
+
+        /* ==========================================================================
+           PROJECTS SECTION
+           ========================================================================== */
+        .projects-section {
+            padding: 8rem 2rem;
+            position: relative;
+            z-index: 1;
+            background-color: #F8FAFC; /* Slate background */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4rem;
+            border-top: 1px solid rgba(104, 159, 130, 0.08);
+        }
+
+        .projects-section-header {
+            text-align: center;
+            max-width: 600px;
+        }
+
+        .projects-badge {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            color: var(--color-accent-green);
+            margin-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        .projects-title {
+            font-family: var(--font-serif);
+            font-size: 2.75rem;
+            font-weight: 500;
+            color: var(--color-text-main);
+            margin-bottom: 1rem;
+        }
+
+        .projects-desc {
+            font-size: 1.05rem;
+            color: var(--color-text-sub);
+            line-height: 1.6;
+        }
+
+        /* 2-Column Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2.5rem;
+            max-width: 1100px;
+            width: 100%;
+        }
+
+        .project-card {
+            background: #FFFFFF;
+            border: 1px solid rgba(148, 163, 184, 0.15);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -1px rgba(0, 0, 0, 0.01);
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Hover effect: lift and border accent */
+        .project-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 25px -5px rgba(104, 159, 130, 0.1), 0 10px 10px -5px rgba(104, 159, 130, 0.04);
+            border-color: rgba(104, 159, 130, 0.2);
+        }
+
+        /* Placeholder Gradient Image Wrapper */
+        .project-image-placeholder {
+            width: 100%;
+            height: 200px;
+            position: relative;
+            background: linear-gradient(135deg, rgba(104, 159, 130, 0.2) 0%, rgba(92, 140, 168, 0.2) 100%);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Subtle wavy decorative blobs inside card placeholders */
+        .project-image-placeholder::before {
+            content: '';
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+            filter: blur(15px);
+            top: 20px;
+            left: 20px;
+        }
+        
+        .project-image-placeholder::after {
+            content: '';
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 60% 40% 30% 70% / 50% 60% 40% 50%;
+            filter: blur(15px);
+            bottom: -20px;
+            right: -20px;
+        }
+        
+        .project-icon {
+            font-size: 3rem;
+            opacity: 0.85;
+            z-index: 1;
+            transition: transform 0.5s ease;
+        }
+        
+        .project-card:hover .project-icon {
+            transform: scale(1.15) rotate(5deg);
+        }
+
+        .project-info {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            flex-grow: 1;
+        }
+
+        .project-name {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: var(--color-text-main);
+        }
+
+        .project-description {
+            font-size: 0.95rem;
+            color: var(--color-text-sub);
+            line-height: 1.5;
+            flex-grow: 1;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            text-decoration: none;
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--color-accent-green);
+            transition: var(--transition-smooth);
+            align-self: flex-start;
+            margin-top: 0.5rem;
+        }
+
+        .project-link:hover {
+            color: var(--color-accent-blue);
+            transform: translateX(4px);
+        }
+
+        .project-link .link-arrow {
+            margin-left: 0.4rem;
+            font-size: 1.1rem;
+            transition: transform 0.3s ease;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 768px) {
+            .projects-section {
+                padding: 5rem 1.5rem;
+            }
+            .projects-title {
+                font-size: 2.2rem;
+            }
+            .projects-grid {
+                grid-template-columns: 1fr;
+                gap: 1.75rem;
+            }
+            .project-image-placeholder {
+                height: 160px;
+            }
+        }
+
+        /* ==========================================================================
+           CONTACT SECTION & FOOTER
+           ========================================================================== */
+        .contact-section {
+            padding: 8rem 2rem;
+            position: relative;
+            z-index: 1;
+            background-color: #FAFDFB; /* Soft natural background */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3rem;
+            border-top: 1px solid rgba(104, 159, 130, 0.08);
+        }
+
+        .contact-header {
+            text-align: center;
+            max-width: 600px;
+        }
+
+        .contact-badge {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            color: var(--color-accent-blue);
+            margin-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        .contact-title {
+            font-family: var(--font-serif);
+            font-size: 2.75rem;
+            font-weight: 500;
+            color: var(--color-text-main);
+            margin-bottom: 1rem;
+        }
+
+        .contact-desc {
+            font-size: 1.05rem;
+            color: var(--color-text-sub);
+            line-height: 1.6;
+        }
+
+        /* Contact Details Layout */
+        .contact-links-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .contact-link-row {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            padding: 1.15rem 1.75rem;
+            background: #FFFFFF;
+            border: 1px solid rgba(148, 163, 184, 0.15);
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--color-text-main);
+            transition: var(--transition-smooth);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.01);
+        }
+
+        .contact-link-row:hover {
+            transform: translateY(-3px);
+            border-color: var(--color-accent-green);
+            box-shadow: 0 10px 15px -3px rgba(104, 159, 130, 0.1);
+        }
+
+        .contact-icon-box {
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(104, 159, 130, 0.08);
+            border-radius: 50%;
+            color: var(--color-accent-green);
+            transition: var(--transition-smooth);
+        }
+
+        .contact-link-row:hover .contact-icon-box {
+            background-color: var(--color-accent-green);
+            color: white;
+        }
+
+        .contact-link-text {
+            font-weight: 500;
+            font-size: 1rem;
+        }
+
+        /* Footer - Darker than main content for a natural end */
+        .portfolio-footer {
+            background-color: #1E293B; /* Deep Slate Blue */
+            color: #F8FAFC;
+            padding: 4rem 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .footer-copyright {
+            font-size: 0.85rem;
+            color: #94A3B8; /* Slate Grey text */
+            letter-spacing: 0.5px;
+        }
+
+        .footer-logo {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        /* ==========================================================================
+           INTERESTS & HOBBIES SECTION
+           ========================================================================== */
+        .interests-section {
+            padding: 8rem 2rem;
+            position: relative;
+            z-index: 1;
+            background-color: #FAFDFB; /* Soft natural background */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3.5rem;
+            border-top: 1px solid rgba(104, 159, 130, 0.08);
+        }
+
+        .interests-header {
+            text-align: center;
+            max-width: 600px;
+        }
+
+        .interests-badge {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            color: var(--color-accent-blue);
+            margin-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        .interests-title {
+            font-family: var(--font-serif);
+            font-size: 2.75rem;
+            font-weight: 500;
+            color: var(--color-text-main);
+            margin-bottom: 1rem;
+        }
+
+        .interests-desc {
+            font-size: 1.05rem;
+            color: var(--color-text-sub);
+            line-height: 1.6;
+        }
+
+        /* 3-Column Interests Grid */
+        .interests-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1100px;
+            width: 100%;
+        }
+
+        .interest-card {
+            background: #FFFFFF;
+            border: 1px solid rgba(148, 163, 184, 0.15);
+            border-radius: 12px;
+            padding: 2.25rem 1.75rem;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -1px rgba(0, 0, 0, 0.01);
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        /* Hover effect: lift and green glow */
+        .interest-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px -8px rgba(104, 159, 130, 0.15);
+            border-color: rgba(104, 159, 130, 0.25);
+        }
+
+        .interest-icon-box {
+            font-size: 2rem;
+            width: 60px;
+            height: 60px;
+            background: rgba(104, 159, 130, 0.08);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-accent-green);
+            transition: var(--transition-smooth);
+            margin-bottom: 0.5rem;
+        }
+
+        .interest-card:hover .interest-icon-box {
+            background-color: var(--color-accent-green);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .interest-name {
+            font-family: var(--font-serif);
+            font-size: 1.35rem;
+            font-weight: 500;
+            color: var(--color-text-main);
+        }
+
+        .interest-desc-text {
+            font-size: 0.95rem;
+            color: var(--color-text-sub);
+            line-height: 1.5;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 992px) {
+            .interests-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .interest-card:last-child {
+                grid-column: span 2;
+                max-width: 50%;
+                margin: 0 auto;
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .interests-section {
+                padding: 5rem 1.5rem;
+            }
+            .interests-title {
+                font-size: 2.2rem;
+            }
+            .interests-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            .interest-card:last-child {
+                grid-column: span 1;
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        
+        <!-- Organic background elements -->
+        <div class="bg-blob blob-green"></div>
+        <div class="bg-blob blob-blue"></div>
+
+        <!-- Central Content Box -->
+        <div class="hero-content">
+            
+            <!-- Category Tag -->
+            <div class="hero-badge">Professional Portfolio</div>
+            
+            <!-- Large Main Heading -->
+            <h1 class="hero-title">Berihun Mekonnen</h1>
+            
+            <!-- Smaller Role Subheading -->
+            <h2 class="hero-subtitle">Social Scientist / Data Scientist</h2>
+            
+            <!-- Punchy Tagline -->
+            <p class="hero-tagline">“Bridging the gap between human behaviors and complex data, specializing in Qualitative and Quantitative Research and Analytics.”</p>
+            
+            <!-- Dynamic CTA Button -->
+            <a href="#projects" class="hero-cta">
+                View My Work 
+                <span class="cta-arrow">→</span>
+            </a>
+            
+        </div>
+        
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills-section">
+        
+        <!-- Section Title -->
+        <div class="skills-section-header">
+            <span class="skills-badge">My Expertise</span>
+            <h2 class="skills-title">What I Work With</h2>
+            <p class="skills-desc">A snapshot of the methods, languages, and strategic systems I employ across my dual academic and analytical career.</p>
+        </div>
+
+        <!-- 3-Column Skills Grid -->
+        <div class="skills-grid">
+
+            <!-- Card 1: Data Science & Analytics -->
+            <div class="skills-card">
+                <h3 class="skills-card-title">
+                    <span>📊</span> Data Science & Analytics
+                </h3>
+                <div class="skills-list">
+                    <span class="skill-pill">🐍 Python</span>
+                    <span class="skill-pill">📈 R Programming</span>
+                    <span class="skill-pill">🗄️ SQL & HiveQL</span>
+                    <span class="skill-pill">🐝 Hadoop / HDFS</span>
+                    <span class="skill-pill">🎨 Power BI</span>
+                    <span class="skill-pill">📐 ggplot2 & Matplotlib</span>
+                    <span class="skill-pill">🤖 Machine Learning</span>
+                    <span class="skill-pill">⚙️ Linux / Unix</span>
+                    <span class="skill-pill">🐙 Git Version Control</span>
+                </div>
+            </div>
+
+            <!-- Card 2: Qualitative & Anthropological Research -->
+            <div class="skills-card">
+                <h3 class="skills-card-title">
+                    <span>🌍</span> Anthropological Research
+                </h3>
+                <div class="skills-list">
+                    <span class="skill-pill">🗺️ Ethnography</span>
+                    <span class="skill-pill">📐 Mixed-Methods Design</span>
+                    <span class="skill-pill">🗣️ In-Depth Interviewing</span>
+                    <span class="skill-pill">👥 Focus Groups</span>
+                    <span class="skill-pill">📝 Socio-Cultural Impact</span>
+                    <span class="skill-pill">📊 Statistical Modeling</span>
+                    <span class="skill-pill">🔠 SPSS Data Package</span>
+                    <span class="skill-pill">📋 Survey Design</span>
+                    <span class="skill-pill">🧹 Data Cleaning</span>
+                </div>
+            </div>
+
+            <!-- Card 3: Leadership & Academics -->
+            <div class="skills-card">
+                <h3 class="skills-card-title">
+                    <span>🎓</span> Leadership & Academics
+                </h3>
+                <div class="skills-list">
+                    <span class="skill-pill">🏫 Academic Directorship</span>
+                    <span class="skill-pill">🧑‍🎓 PhD & MA Advising</span>
+                    <span class="skill-pill">📚 Curriculum Design</span>
+                    <span class="skill-pill">💼 Project Management (M&E)</span>
+                    <span class="skill-pill">🤝 Cross-Cultural Relations</span>
+                    <span class="skill-pill">✍️ Research Grant Writing</span>
+                    <span class="skill-pill">🗣️ Public Speaking</span>
+                    <span class="skill-pill">🛡️ DoD Advisory Support</span>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects-section">
+        
+        <!-- Section Title -->
+        <div class="projects-section-header">
+            <span class="projects-badge">Selected Work</span>
+            <h2 class="projects-title">Recent Projects</h2>
+            <p class="projects-desc">A selection of technical research and analytical engineering models mapping real-world phenomena.</p>
+        </div>
+
+        <!-- 2-Column Projects Grid -->
+        <div class="projects-grid">
+
+            <!-- Project 1: Dwyer Capstone -->
+            <div class="project-card">
+                <div class="project-image-placeholder">
+                    <span class="project-icon">🛒</span>
+                </div>
+                <div class="project-info">
+                    <h3 class="project-name">Dwyer Service & Retail Prediction</h3>
+                    <p class="project-description">Developed an NLP mining classifier and recommender algorithm using Naive Bayes and Affinity Scoring in Python to explore customer trends and predict service requirements.</p>
+                    <a href="#" class="project-link">
+                        View Project <span class="link-arrow">→</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Project 2: Dallas Crime Analysis -->
+            <div class="project-card">
+                <div class="project-image-placeholder">
+                    <span class="project-icon">🚨</span>
+                </div>
+                <div class="project-info">
+                    <h3 class="project-name">Dallas City Crime & Spatial Analysis</h3>
+                    <p class="project-description">Munged 5+ years of city police arrest logs in Python/R, building decision trees with 10-fold cross-validations and geo-mapping arrest probability hotspots to support public safety planning.</p>
+                    <a href="#" class="project-link">
+                        View Project <span class="link-arrow">→</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Project 3: USAID Impact Analysis -->
+            <div class="project-card" style="grid-column: span 2; max-width: 100%; margin: 0 auto; width: 100%;">
+                <div class="project-image-placeholder">
+                    <span class="project-icon">🌍</span>
+                </div>
+                <div class="project-info">
+                    <h3 class="project-name">USAID Development Impact & Disparity Analysis</h3>
+                    <p class="project-description">Created an open-source development pipeline cleaning and exploration program in R/Python. Triangulated international aid data with local socio-economic metrics to evaluate structural impacts on regional stability.</p>
+                    <a href="#" class="project-link">
+                        View Project <span class="link-arrow">→</span>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Interests Section -->
+    <section id="interests" class="interests-section">
+        
+        <!-- Section Title -->
+        <div class="interests-header">
+            <span class="interests-badge">Personal Pursuits</span>
+            <h2 class="interests-title">Beyond the Research</h2>
+            <p class="interests-desc">When I am not cleaning datasets, building machine learning models, or teaching research ethics, I dedicate my focus to cognitive and cultural pursuits.</p>
+        </div>
+
+        <!-- 3-Column Interests Grid -->
+        <div class="interests-grid">
+
+            <!-- Hobby 1: Reading -->
+            <div class="interest-card">
+                <div class="interest-icon-box">📚</div>
+                <h3 class="interest-name">Reading</h3>
+                <p class="interest-desc-text">Deeply passionate about historical literature, ethnographies, and scientific publications, expanding my understanding of legacy structures.</p>
+            </div>
+
+            <!-- Hobby 2: Traveling -->
+            <div class="interest-card">
+                <div class="interest-icon-box">✈️</div>
+                <h3 class="interest-name">Traveling</h3>
+                <p class="interest-desc-text">Exploring diverse international cultures, geographical landscapes, and local customs, satisfying a lifelong sociocultural curiosity.</p>
+            </div>
+
+            <!-- Hobby 3: Playing Chess -->
+            <div class="interest-card">
+                <div class="interest-icon-box">♟️</div>
+                <h3 class="interest-name">Playing Chess</h3>
+                <p class="interest-desc-text">Engaging in logical reasoning, structural pattern recognition, and competitive problem-solving to sharpen strategic decision-making.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        
+        <!-- Section Title -->
+        <div class="contact-header">
+            <span class="contact-badge">Let's Connect</span>
+            <h2 class="contact-title">Get In Touch</h2>
+            <p class="contact-desc">Whether you have a quantitative modeling challenge or a qualitative research inquiry, feel free to reach out.</p>
+        </div>
+
+        <!-- Contact Links Container -->
+        <div class="contact-links-container">
+            
+            <!-- Email -->
+            <a href="mailto:berihunmm@gmail.com" class="contact-link-row">
+                <span class="contact-icon-box">✉️</span>
+                <span class="contact-link-text">berihunmm@gmail.com</span>
+            </a>
+
+            <!-- LinkedIn -->
+            <a href="https://www.linkedin.com/in/berihun-m-mekonnen-28873953/" target="_blank" class="contact-link-row">
+                <span class="contact-icon-box">💼</span>
+                <span class="contact-link-text">LinkedIn Profile</span>
+            </a>
+
+            <!-- GitHub -->
+            <a href="https://github.com/berihunm" target="_blank" class="contact-link-row">
+                <span class="contact-icon-box">💻</span>
+                <span class="contact-link-text">GitHub Profile</span>
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer class="portfolio-footer">
+        <div class="footer-content">
+            <div class="footer-logo">Berihun Mekonnen</div>
+            <p class="footer-copyright">© Berihun Mekonnen 2025</p>
+        </div>
+    </footer>
+
+</body>
+</html>
